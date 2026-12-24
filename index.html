@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VolleyLine — Лабораторная работа №11</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <a href="#top" class="logo">VolleyLine</a>
+      <input id="menu-toggle" class="menu-toggle" type="checkbox">
+      <label for="menu-toggle" class="burger" aria-label="Меню">☰</label>
+      <nav class="nav">
+        <a href="#training">Направления</a>
+        <a href="#about">Автор проекта</a>
+        <a href="#faq">FAQ</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="#contact" class="btn-nav">Заявка</a>
+        <a href="#portfolio">Проекты</a>
+      </nav>
+      <button
+        type="button"
+        class="theme-toggle"
+        aria-label="Включить тёмную тему"
+        aria-pressed="false"
+      >🌙</button>
+    </div>
+  </header>
+
+  <div id="top" class="container layout">
+    <main class="content">
+      <section class="hero">
+        <h1>Волейбольный клуб VolleyLine</h1>
+        <p>Адаптивная страница подготовки команды: тактика, расписание и игровые элементы на любом экране.</p>
+      </section>
+
+      <section id="training" class="cards-section">
+        <h2>Основные направления подготовки</h2>
+        <div class="cards" id="services-list"></div>
+      </section>
+
+      <section id="about" class="cards-section">
+        <h2>Автор проекта VolleyLine</h2>
+        <div class="about-panel card">
+          <p><strong>ФИО:</strong> <span id="developer-name">—</span></p>
+          <p><strong>Роль:</strong> <span id="developer-position">—</span></p>
+          <p id="developer-city">Город: —</p>
+          <p id="developer-email">Email: —</p>
+          <p id="developer-availability">—</p>
+          <p><strong>Навыков:</strong> <span id="skills-count">—</span></p>
+          <div id="skills-list" class="skills-list"></div>
+        </div>
+      </section>
+
+      <section id="statistics" class="cards-section">
+        <h2>Путь проекта в цифрах</h2>
+        <div class="cards">
+          <article class="card">
+            <strong id="stat-projects">—</strong>
+            <p>Проектов</p>
+          </article>
+          <article class="card">
+            <strong id="stat-experience">—</strong>
+            <p>Месяцев обучения</p>
+          </article>
+          <article class="card">
+            <strong id="stat-skills">—</strong>
+            <p>Навыков</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="faq" class="cards-section">
+        <h2>Частые вопросы о VolleyLine</h2>
+        <div class="faq-list">
+          <div class="faq-item card">
+            <button
+              type="button"
+              class="faq-question"
+              aria-expanded="false"
+              aria-controls="faq-answer-1"
+            >
+              <span>Нужен ли опыт игры для записи в секцию?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div id="faq-answer-1" class="faq-answer">
+              <p>Нет, на базовых тренировках ставим приём, стойку и работу ног с нуля, а опытные игроки распределяются в старшие группы.</p>
+            </div>
+          </div>
+
+          <div class="faq-item card">
+            <button
+              type="button"
+              class="faq-question"
+              aria-expanded="false"
+              aria-controls="faq-answer-2"
+            >
+              <span>Как проходят игровые сборы и разбор матчей?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div id="faq-answer-2" class="faq-answer">
+              <p>Каждую неделю проводим контрольные партии и разбираем расстановки, страховку и переход из защиты в атаку.</p>
+            </div>
+          </div>
+
+          <div class="faq-item card">
+            <button
+              type="button"
+              class="faq-question"
+              aria-expanded="false"
+              aria-controls="faq-answer-3"
+            >
+              <span>Что взять на первую тренировку в зале?</span>
+              <span class="faq-icon" aria-hidden="true">+</span>
+            </button>
+            <div id="faq-answer-3" class="faq-answer">
+              <p>Сменную спортивную форму, кроссовки со светлой цепкой подошвой, наколенники и бутылку воды.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="reviews" class="cards-section">
+        <h2>Отзывы участников</h2>
+        <div class="slider card">
+          <div class="slider-top">
+            <span id="review-rating" class="review-rating" aria-label="Рейтинг">★★★★★</span>
+            <span id="review-counter" class="review-counter">01 / 03</span>
+          </div>
+          <p id="review-text" class="review-text">—</p>
+          <p id="review-author" class="review-author">—</p>
+          <div class="slider-controls">
+            <button type="button" class="slider-prev" aria-label="Предыдущий отзыв">← Назад</button>
+            <button type="button" class="slider-next" aria-label="Следующий отзыв">Вперёд →</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="portfolio" class="cards-section">
+        <h2>Мои проекты</h2>
+
+        <div class="portfolio-controls card">
+          <div class="category-filters" role="group" aria-label="Фильтр по категориям">
+            <button type="button" class="category active" data-category="all">Все</button>
+            <button type="button" class="category" data-category="landing">Лендинги</button>
+            <button type="button" class="category" data-category="shop">Магазины</button>
+            <button type="button" class="category" data-category="app">Приложения</button>
+          </div>
+
+          <div class="select-filters">
+            <label class="filter-field">
+              <span>Технология</span>
+              <select id="tech">
+                <option value="all">Все технологии</option>
+                <option value="HTML">HTML</option>
+                <option value="CSS">CSS</option>
+                <option value="JavaScript">JavaScript</option>
+                <option value="React">React</option>
+              </select>
+            </label>
+
+            <label class="filter-field">
+              <span>Сортировка</span>
+              <select id="sort">
+                <option value="default">По умолчанию</option>
+                <option value="title-asc">Название: A–Z</option>
+                <option value="title-desc">Название: Z–A</option>
+                <option value="rating-desc">Рейтинг: по убыванию</option>
+                <option value="year-desc">Год: сначала новые</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <p id="count" class="portfolio-count">Найдено 0 из 0 проектов. Показано: 0</p>
+
+        <div id="projects-list" class="projects-grid"></div>
+
+        <div id="empty-state" class="empty-state card hidden">
+          <h3>Проекты не найдены</h3>
+          <p>Попробуйте выбрать другую категорию или технологию.</p>
+        </div>
+
+        <div class="show-more-wrap">
+          <button type="button" id="show-more" class="show-more-btn">Показать ещё</button>
+        </div>
+      </section>
+
+      <div class="search-row">
+        <label class="filter-field search-field">
+            <span>Поиск по проектам</span>
+            <input type="search" id="project-search" placeholder="Например: React, VolleyLine, счёт...">
+         </label>
+         <button type="button" id="clear-search" class="clear-search-btn">Очистить</button>
+    </div>
+
+      <section id="contact" class="cards-section">
+        <h2>Контакты и заявка</h2>
+        <div class="card">
+          <p>Запись на просмотр и вопросы по проекту принимаются через форму команды.</p>
+        </div>
+      </section>
+    </main>
+
+    <aside class="sidebar">
+      <div class="sidebar__block">
+        <h3>Навигация</h3>
+        <ul class="sidebar__list">
+          <li><a href="#training">Направления</a></li>
+          <li><a href="#about">Автор проекта</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#reviews">Отзывы</a></li>
+          <li><a href="#contact">Контакты</a></li>
+          <a href="#portfolio">Проекты</a>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <section id="contact" class="cards-section">
+  <h2>Контакты и заявка</h2>
+  <form id="contact-form" class="card contact-form" novalidate>
+    <div class="form-grid">
+      <div class="form-field">
+        <label for="name">Имя</label>
+        <input id="name" name="name" type="text" required>
+        <small id="name-error" class="error-text" aria-live="polite"></small>
+      </div>
+
+      <div class="form-field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" required>
+        <small id="email-error" class="error-text" aria-live="polite"></small>
+      </div>
+
+      <div class="form-field">
+        <label for="phone">Телефон (+996)</label>
+        <input id="phone" name="phone" type="tel" placeholder="+996 (700) 123-456" required>
+        <small id="phone-error" class="error-text" aria-live="polite"></small>
+      </div>
+
+      <div class="form-field">
+        <label for="service">Направление / услуга</label>
+        <select id="service" name="service" required>
+          <option value="">Выберите направление</option>
+          <option value="reception">Приём и защита</option>
+          <option value="spike">Нападающий удар</option>
+          <option value="tactics">Командная тактика</option>
+          <option value="camps">Игровые сборы</option>
+        </select>
+        <small id="service-error" class="error-text" aria-live="polite"></small>
+      </div>
+    </div>
+
+    <div class="form-field">
+      <label for="message">Сообщение</label>
+      <textarea id="message" name="message" rows="4" maxlength="500" required></textarea>
+      <div class="form-meta">
+        <small id="message-error" class="error-text" aria-live="polite"></small>
+        <span id="message-counter" class="char-counter">0 / 500</span>
+      </div>
+    </div>
+
+    <div class="form-field">
+      <label class="checkbox-label">
+        <input id="agreement" name="agreement" type="checkbox" required>
+        <span>Согласен на обработку тестовых данных заявки</span>
+      </label>
+      <small id="agreement-error" class="error-text" aria-live="polite"></small>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="show-more-btn">Отправить заявку</button>
+    </div>
+
+    <p id="form-status" class="form-status hidden" aria-live="polite"></p>
+  </form>
+</section>
+
+  <footer class="footer">
+    <div class="container">
+      <p>Учебный проект VolleyLine • Лабораторная работа №11</p>
+    </div>
+  </footer>
+</body>
+</html>
